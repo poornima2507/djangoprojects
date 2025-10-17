@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5 w-75 mx-auto text-center py-5 fs-4 border border-3 border-secondary"
+     style="background-color:#f08080; border-radius:10px;">
+
+    <h1 class="mb-4 fw-bold">View Books</h1>
+
+    <table class="table table-bordered table-hover text-center align-middle"
+           style="background-color:#f28c8c; border-color:#555;">
+        <thead class="table-dark">
+            <tr>
+                <th>Image</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Price</th>
+                <th>Pages</th>
+                <th>Language</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in book %}
+            <tr>
+                <td>
+                    {% if i.image %}
+                        <img src="{{ i.image.url }}" alt="{{ i.title }}"
+                             style="width:80px; height:100px; object-fit:cover; border-radius:5px;">
+                    {% else %}
+                        <span class="text-muted">No Image</span>
+                    {% endif %}
+                </td>
+                <td>{{ i.title }}</td>
+                <td>{{ i.author }}</td>
+                <td>{{ i.price }}</td>
+                <td>{{ i.pages }}</td>
+                <td>{{ i.language }}</td>
+                <td>
+                    <a href="{% url 'book:bookdetail' i.id %}" class="btn btn-danger">View</a>
+                    <a href="{% url 'book:editbook' i.id %}" class="btn btn-danger">Edit</a>
+                    <a href="{% url 'book:deletebook' i.id %}" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

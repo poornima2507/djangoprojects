@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+<div class="container mt-5 w-50 mx-auto py-5 border border-3 border-secondary bg-secondary bg-opacity-50 rounded">
+    <h1 class="text-center mb-4">Login</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <div class="d-grid">
+            <button type="submit" class="btn btn-primary btn-lg mt-3">Register</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

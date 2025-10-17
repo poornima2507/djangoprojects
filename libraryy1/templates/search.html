@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+<!--{% load crispy_forms_tags %}-->
+{% block content %}
+<div class="container mt-5 w-50 mx-auto py-5 border border-3 border-secondary bg-secondary bg-opacity-50 rounded">
+    <h3 class="text-center mb-4">Search Book Details</h3>
+    {% if book %}
+    <table class="table table-bordered">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Image</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Price</th>
+                <th>Pages</th>
+                <th>Language</th>
+<!--                <th>Actions</th>-->
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in book %}
+            <tr>
+               <td><img src="{{i.image.url}}" height="100px" width="100px"> </td>
+                <td>{{ i.title }}</td>
+                <td>{{ i.author }}</td>
+                <td>{{ i.price }}</td>
+                <td>{{ i.pages }}</td>
+                <td>{{ i.language }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+    {% else %}
+    <h2>No Search Results</h2>
+
+    {% endif %}
+
+</div>
+{% endblock %}
